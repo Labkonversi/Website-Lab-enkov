@@ -1,1599 +1,2041 @@
+```html
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Laboratorium Konversi Energi Listrik - Universitas Bengkulu</title>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-    <style>
-        /* RESET & VARIABLES */
-        :root {
-            --primary: #0056b3;
-            --primary-dark: #003d7a;
-            --primary-light: #e6f0ff;
-            --secondary: #f6f6fc;
-            --accent: #f7ff07;
-            --text: #212529;
-            --light: #ffffff;
-            --gray: #7a7d6c;
-            --shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
-            --transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
-            --border-radius: 8px;
-        }
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Laboratorium Konversi Energi Listrik</title>
+    <meta name="description" content="Website resmi Laboratorium Konversi Energi Listrik - Fakultas Teknik" />
+    <link rel="canonical" href="https://lab-konversi-energi.vercel.app/" />
 
-        * {
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet" />
+    <style>
+        /* ===== RESET ===== */
+        *,
+        *::before,
+        *::after {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
-            font-family: 'Poppins', sans-serif;
         }
-
+        :root {
+            --primary: #0a2463;
+            --primary-light: #1e3a8a;
+            --primary-dark: #061b4a;
+            --secondary: #3b82f6;
+            --accent: #60a5fa;
+            --accent-light: #93bbfc;
+            --bg: #f0f4ff;
+            --card: #ffffff;
+            --muted: #4b5563;
+            --border: #dbeafe;
+            --light: #eff6ff;
+            --shadow: 0 4px 24px rgba(10, 36, 99, 0.07);
+            --shadow-hover: 0 16px 48px rgba(10, 36, 99, 0.13);
+            --radius: 18px;
+            --transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        html {
+            scroll-behavior: smooth;
+        }
         body {
-            color: var(--text);
-            line-height: 1.7;
-            background-color: var(--secondary);
+            font-family: 'Inter', sans-serif;
+            color: #1a1a2e;
+            background: var(--bg);
+            line-height: 1.6;
             overflow-x: hidden;
+            opacity: 0;
+            animation: bodyFade 0.8s ease 0.2s forwards;
         }
-
+        @keyframes bodyFade {
+            to {
+                opacity: 1;
+            }
+        }
         a {
             text-decoration: none;
             color: inherit;
-            transition: var(--transition);
         }
-
-        ul {
-            list-style: none;
-        }
-
         img {
             max-width: 100%;
-            height: auto;
             display: block;
         }
 
-        .container {
-            width: 90%;
-            max-width: 1200px;
-            margin: 0 auto;
-            padding: 0 15px;
-        }
-
-        .section {
-            padding: 100px 0;
-            position: relative;
-        }
-
-        .section-title {
-            text-align: center;
-            margin-bottom: 60px;
-            font-size: 2.5rem;
-            color: var(--primary);
-            position: relative;
-            font-weight: 700;
-        }
-
-        .section-title:after {
-            content: '';
-            position: absolute;
-            bottom: -15px;
-            left: 50%;
-            transform: translateX(-50%);
-            width: 100px;
-            height: 4px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            border-radius: 2px;
-        }
-
-        .section-subtitle {
-            text-align: center;
-            color: var(--gray);
-            max-width: 700px;
-            margin: 0 auto 50px;
-            font-size: 1.1rem;
-        }
-
-        .btn {
-            display: inline-flex;
+        /* ===== SKELETON LOADER ===== */
+        .skeleton-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: #0a2463;
+            display: flex;
             align-items: center;
             justify-content: center;
-            padding: 12px 30px;
-            background-color: var(--primary);
-            color: var(--light);
-            border-radius: 50px;
-            font-weight: 600;
-            transition: var(--transition);
-            border: none;
-            cursor: pointer;
-            box-shadow: 0 4px 6px rgba(0, 86, 179, 0.2);
+            transition: opacity 0.8s ease, transform 0.8s ease;
+            pointer-events: none;
+        }
+        .skeleton-loader.hidden {
+            opacity: 0;
+            transform: scale(1.04);
+            display: none;
+        }
+        .skeleton-loader .inner {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 20px;
+        }
+        .skeleton-loader .logo-pulse {
+            font-size: 52px;
+            color: var(--accent);
+            animation: floatPulse 2.2s ease-in-out infinite;
+        }
+        .skeleton-loader .bar {
+            width: 200px;
+            height: 4px;
+            border-radius: 999px;
+            background: rgba(255, 255, 255, 0.08);
+            overflow: hidden;
             position: relative;
+        }
+        .skeleton-loader .bar::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            width: 40%;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            border-radius: 999px;
+            animation: barSlide 1.6s ease-in-out infinite;
+        }
+        @keyframes barSlide {
+            0% {
+                transform: translateX(-100%);
+            }
+            100% {
+                transform: translateX(350%);
+            }
+        }
+        @keyframes floatPulse {
+            0%,
+            100% {
+                transform: translateY(0) scale(1);
+            }
+            50% {
+                transform: translateY(-14px) scale(1.04);
+            }
+        }
+
+        /* ===== PARTICLES ===== */
+        .particles {
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            z-index: 0;
             overflow: hidden;
         }
-
-        .btn:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-3px);
-            box-shadow: 0 6px 12px rgba(0, 86, 179, 0.3);
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: rgba(59, 130, 246, 0.08);
+            animation: floatParticle linear infinite;
+            will-change: transform, opacity;
+        }
+        @keyframes floatParticle {
+            0% {
+                transform: translateY(100vh) scale(0.4);
+                opacity: 0;
+            }
+            15% {
+                opacity: 0.7;
+            }
+            85% {
+                opacity: 0.7;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1);
+                opacity: 0;
+            }
         }
 
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
+        .container {
+            width: 92%;
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
         }
 
-        .btn-outline:hover {
-            background-color: var(--primary);
-            color: var(--light);
-        }
-
-        .btn i {
-            margin-left: 8px;
-        }
-
-        .text-center {
-            text-align: center;
-        }
-
-        .mb-4 {
-            margin-bottom: 1.5rem;
-        }
-
-        /* HEADER */
+        /* ===== HEADER ===== */
         header {
-            background-color: var(--light);
-            box-shadow: var(--shadow);
             position: fixed;
-            width: 100%;
+            top: 0;
+            left: 0;
+            right: 0;
             z-index: 1000;
+            padding: 6px 0;
             transition: var(--transition);
+            background: rgba(255, 255, 255, 0.72);
+            backdrop-filter: blur(16px) saturate(180%);
+            -webkit-backdrop-filter: blur(16px) saturate(180%);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.2);
         }
-
         header.scrolled {
-            background-color: rgba(255, 255, 255, 0.98);
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-            padding: 5px 0;
+            background: rgba(255, 255, 255, 0.92);
+            box-shadow: 0 2px 32px rgba(0, 0, 0, 0.06);
+            padding: 2px 0;
         }
-
         nav {
             display: flex;
             justify-content: space-between;
             align-items: center;
-            padding: 20px 0;
-            transition: var(--transition);
+            padding: 8px 0;
+            gap: 12px;
         }
-
         .logo {
             display: flex;
             align-items: center;
             gap: 12px;
+            flex-shrink: 0;
+        }
+        .logo-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 12px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-size: 18px;
+            flex-shrink: 0;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(10, 36, 99, 0.2);
+        }
+        .logo-icon img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+        .logo-icon::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.25), transparent 60%);
+            animation: shine 4s ease-in-out infinite;
+        }
+        @keyframes shine {
+            0% {
+                transform: translateX(-100%) rotate(25deg);
+            }
+            100% {
+                transform: translateX(200%) rotate(25deg);
+            }
+        }
+        .logo-text h1 {
+            font-size: 15px;
+            color: var(--primary);
+            font-weight: 800;
+            line-height: 1.2;
+            letter-spacing: -0.3px;
+        }
+        .logo-text span {
+            font-size: 10px;
+            color: var(--muted);
+            font-weight: 400;
+            opacity: 0.7;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2px;
+            list-style: none;
+            align-items: center;
+        }
+        .nav-links a {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--muted);
+            padding: 8px 16px;
+            border-radius: 10px;
+            transition: var(--transition);
+            position: relative;
+        }
+        .nav-links a::before {
+            content: '';
+            position: absolute;
+            bottom: 4px;
+            left: 50%;
+            width: 0;
+            height: 2px;
+            background: var(--secondary);
+            transition: var(--transition);
+            transform: translateX(-50%);
+            border-radius: 999px;
+        }
+        .nav-links a:hover::before,
+        .nav-links a.active::before {
+            width: 50%;
+        }
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: var(--primary);
+            background: rgba(59, 130, 246, 0.06);
+        }
+        .menu-btn {
+            display: none;
+            background: none;
+            border: none;
+            color: var(--primary);
+            font-size: 22px;
+            cursor: pointer;
+            padding: 4px 8px;
+            border-radius: 10px;
+            transition: var(--transition);
+        }
+        .menu-btn:hover {
+            background: var(--light);
         }
 
-        .logo img {
-            width: 50px;
-            height: 50px;
-            object-fit: contain;
+        .mobile-menu {
+            position: fixed;
+            inset: 0;
+            z-index: 1100;
+            visibility: hidden;
+            opacity: 0;
+            transition: var(--transition);
         }
-
-        .logo-text {
+        .mobile-menu.open {
+            visibility: visible;
+            opacity: 1;
+        }
+        .mobile-menu .backdrop {
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.25);
+            backdrop-filter: blur(6px);
+            -webkit-backdrop-filter: blur(6px);
+        }
+        .mobile-menu aside {
+            position: absolute;
+            right: 0;
+            top: 0;
+            height: 100%;
+            width: 300px;
+            max-width: 80vw;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            box-shadow: -12px 0 48px rgba(0, 0, 0, 0.08);
+            padding: 28px 24px;
+            transform: translateX(100%);
+            transition: transform 0.5s cubic-bezier(0.23, 1, 0.32, 1);
             display: flex;
             flex-direction: column;
         }
-
-        .logo h1 {
-            font-size: 1.3rem;
-            color: var(--primary);
-            font-weight: 700;
-            line-height: 1.2;
+        .mobile-menu.open aside {
+            transform: translateX(0);
         }
-
-        .logo p {
-            font-size: 0.7rem;
-            color: var(--gray);
-            font-weight: 500;
-        }
-
-        .nav-links {
+        .mobile-menu .head {
             display: flex;
-            gap: 30px;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+            padding-bottom: 14px;
+            border-bottom: 2px solid var(--light);
         }
-
-        .nav-links a {
-            font-weight: 600;
-            padding: 8px 0;
-            position: relative;
-            color: var(--text);
-            font-size: 1rem;
-        }
-
-        .nav-links a:after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 3px;
-            background: linear-gradient(90deg, var(--primary), var(--accent));
-            transition: var(--transition);
-            border-radius: 3px;
-        }
-
-        .nav-links a:hover {
+        .mobile-menu .head span {
+            font-weight: 700;
             color: var(--primary);
+            font-size: 18px;
         }
-
-        .nav-links a:hover:after,
-        .nav-links a.active:after {
-            width: 100%;
-        }
-
-        .menu-toggle {
-            display: none;
+        .mobile-menu .head button {
+            background: none;
+            border: none;
+            font-size: 20px;
+            color: var(--muted);
             cursor: pointer;
-            font-size: 1.8rem;
+            padding: 4px;
+            transition: var(--transition);
+        }
+        .mobile-menu .head button:hover {
             color: var(--primary);
-            z-index: 1001;
+            transform: rotate(90deg);
+        }
+        .mobile-menu ul {
+            list-style: none;
+            flex: 1;
+        }
+        .mobile-menu li {
+            border-bottom: 1px solid var(--border);
+        }
+        .mobile-menu a {
+            display: block;
+            padding: 14px 0;
+            font-weight: 500;
+            color: var(--muted);
+            transition: var(--transition);
+            font-size: 15px;
+        }
+        .mobile-menu a:hover {
+            color: var(--primary);
+            padding-left: 10px;
+            background: var(--light);
+            margin: 0 -12px;
+            padding-left: 22px;
+            border-radius: 10px;
         }
 
-        /* HERO SECTION */
+        /* ===== HERO ===== */
         .hero {
-            height: 100vh;
-            min-height: 700px;
+            min-height: 92vh;
             display: flex;
             align-items: center;
-            background: linear-gradient(rgba(0, 0, 0, 0.7), rgba(0, 0, 0, 0.7)),
-                        url('Asisten Rame rame.Jpg') no-repeat center center/cover;
-            color: var(--light);
-            text-align: center;
-            padding-top: 80px;
+            padding: 120px 0 70px;
             position: relative;
+            background: linear-gradient(145deg, #0a2463 0%, #162d6e 35%, #1e3a7a 70%, #2a4a8a 100%);
+            overflow: hidden;
         }
-
         .hero::before {
             content: '';
             position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, rgba(0, 86, 179, 0.3) 0%, rgba(0, 86, 179, 0.7) 100%);
-            z-index: 0;
+            inset: 0;
+            background:
+                radial-gradient(ellipse at 15% 50%, rgba(96, 165, 250, 0.15) 0%, transparent 60%),
+                radial-gradient(ellipse at 85% 50%, rgba(96, 165, 250, 0.10) 0%, transparent 50%);
+            pointer-events: none;
         }
-
-        .hero-content {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-            z-index: 1;
-            padding: 0 20px;
-        }
-
-        .hero h1 {
-            font-size: 2.8rem;
-            margin-bottom: 25px;
-            font-weight: 700;
-            line-height: 1.2;
-            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-        }
-
-        .hero p {
-            font-size: 1.25rem;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .hero-btns {
-            display: flex;
-            gap: 20px;
-            justify-content: center;
-            flex-wrap: wrap;
-        }
-
-        .scroll-down {
+        .hero-bg-glow {
             position: absolute;
-            bottom: 30px;
+            inset: 0;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .hero-bg-glow .orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(80px);
+            opacity: 0.2;
+            animation: orbFloat 18s ease-in-out infinite alternate;
+        }
+        .hero-bg-glow .orb:nth-child(1) {
+            width: 500px;
+            height: 500px;
+            background: var(--accent);
+            top: -150px;
+            right: -100px;
+            animation-delay: 0s;
+        }
+        .hero-bg-glow .orb:nth-child(2) {
+            width: 400px;
+            height: 400px;
+            background: #3b82f6;
+            bottom: -120px;
+            left: -80px;
+            animation-delay: -6s;
+        }
+        .hero-bg-glow .orb:nth-child(3) {
+            width: 250px;
+            height: 250px;
+            background: #93bbfc;
+            top: 40%;
             left: 50%;
-            transform: translateX(-50%);
-            color: var(--light);
-            font-size: 1.5rem;
-            animation: bounce 2s infinite;
-            cursor: pointer;
+            transform: translate(-50%, -50%);
+            animation-delay: -12s;
+            opacity: 0.08;
+        }
+        @keyframes orbFloat {
+            0% {
+                transform: translate(0, 0) scale(1);
+            }
+            33% {
+                transform: translate(40px, -30px) scale(1.08);
+            }
+            66% {
+                transform: translate(-30px, 40px) scale(0.92);
+            }
+            100% {
+                transform: translate(15px, -15px) scale(1.04);
+            }
         }
 
-        /* ABOUT SECTION */
-        .about {
-            background-color: var(--light);
-        }
-
-        .about-content {
+        .hero .hero-grid {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .about-card {
-            padding: 40px 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-            text-align: center;
-            transition: var(--transition);
-            background-color: var(--light);
-            border-top: 4px solid var(--primary);
-        }
-
-        .about-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
-        }
-
-        .about-card i {
-            font-size: 3.5rem;
-            background: linear-gradient(to right, #ff0000, #0000ff);
-        color: transparent;
-        background-clip: text;
-        -webkit-background-clip: text;  
-        }
-
-        .about-card h3 {
-            margin-bottom: 20px;
-            font-size: 1.5rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .about-card p {
-            color: var(--gray);
-        }
-
-        /* SERVICES SECTION */
-        .services {
-            background-color: var(--secondary);
-            position: relative;
-            overflow: hidden;
-        }
-
-        .services::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: url('circuit-pattern.png') repeat;
-            opacity: 0.03;
-            z-index: 0;
-        }
-
-        .services .container {
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: center;
             position: relative;
             z-index: 1;
         }
-
-        .services-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 30px;
-        }
-
-        .service-card {
-            background-color: var(--light);
-            border-radius: var(--border-radius);
-            padding: 40px 30px;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            position: relative;
-            overflow: hidden;
-            z-index: 1;
-        }
-
-        .service-card::before {
-            content: '';
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(135deg, var(--primary-light), transparent);
-            z-index: -1;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .service-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .service-card:hover::before {
-            opacity: 1;
-        }
-
-        .service-card i {
-            font-size: 2.8rem;
-            margin-bottom: 25px;
-            color: var(--primary);
-        }
-
-        .service-card h3 {
-            margin-bottom: 20px;
-            font-size: 1.4rem;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .service-card p {
-            color: var(--gray);
-        }
-
-        /* TEAM SECTION */
-        .team {
-            background-color: var(--light);
-        }
-
-        .team-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-        }
-
-        .team-card {
-            background-color: var(--light);
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
-            transition: var(--transition);
-            text-align: center;
-        }
-
-        .team-card:hover {
-            transform: translateY(-10px);
-            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
-        }
-
-        .team-img {
-            height: 250px;
-            overflow: hidden;
-            position: relative;
-        }
-
-        .team-img img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .team-card:hover .team-img img {
-            transform: scale(1.05);
-        }
-
-        .team-content {
-            padding: 25px 20px;
-        }
-
-        .team-content h3 {
-            margin-bottom: 5px;
-            color: var(--primary);
-            font-weight: 600;
-        }
-
-        .team-content p.position {
-            color: var(--gray);
-            font-size: 0.9rem;
-            margin-bottom: 15px;
+        .hero .hero-content .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            padding: 5px 18px;
+            border-radius: 999px;
+            font-size: 12px;
             font-weight: 500;
+            color: rgba(255, 255, 255, 0.8);
+            margin-bottom: 18px;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            animation: fadeUp 0.9s ease both;
         }
-
-        .team-social {
-            display: flex;
-            justify-content: center;
-            gap: 15px;
+        .hero .badge i {
+            color: var(--accent);
+            animation: boltPulse 1.8s ease-in-out infinite;
         }
-
-        .team-social a {
-            width: 35px;
-            height: 35px;
-            border-radius: 50%;
-            background-color: var(--primary-light);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
+        @keyframes boltPulse {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.25);
+                opacity: 0.6;
+            }
         }
-
-        .team-social a:hover {
-            background-color: var(--primary);
-            color: var(--light);
-            transform: translateY(-3px);
+        .hero h1 {
+            font-size: clamp(30px, 4.6vw, 54px);
+            font-weight: 900;
+            line-height: 1.08;
+            margin-bottom: 14px;
+            color: #fff;
+            letter-spacing: -0.6px;
+            animation: fadeUp 0.9s ease 0.08s both;
         }
-
-        /* GALLERY SECTION */
-        .gallery {
-            background-color: var(--secondary);
-        }
-
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-        }
-
-        .gallery-item {
-            border-radius: var(--border-radius);
-            overflow: hidden;
-            box-shadow: var(--shadow);
+        .hero h1 .highlight {
+            background: linear-gradient(135deg, var(--accent-light), var(--accent), #93bbfc);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
             position: relative;
-            height: 250px;
-        }
-
-        .gallery-item img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            transition: var(--transition);
-        }
-
-        .gallery-item:hover img {
-            transform: scale(1.1);
-        }
-
-        .gallery-overlay {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            background: linear-gradient(to top, rgba(0, 0, 0, 0.7), transparent);
-            display: flex;
-            align-items: flex-end;
-            padding: 20px;
-            opacity: 0;
-            transition: var(--transition);
-        }
-
-        .gallery-item:hover .gallery-overlay {
-            opacity: 1;
-        }
-
-        .gallery-overlay h3 {
-            color: var(--light);
-            font-size: 1.2rem;
-            transform: translateY(20px);
-            transition: var(--transition);
-        }
-
-        .gallery-item:hover .gallery-overlay h3 {
-            transform: translateY(0);
-        }
-
-        /* CONTACT SECTION */
-        .contact {
-            background-color: var(--light);
-            position: relative;
-        }
-
-        .contact::before {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 100%;
-            height: 50%;
-            background-color: var(--primary-light);
-            z-index: 0;
-        }
-
-        .contact .container {
-            position: relative;
-            z-index: 1;
-        }
-
-        .contact-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 40px;
-        }
-
-        .contact-info {
-            background-color: var(--light);
-            padding: 40px 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .contact-info h3 {
-            margin-bottom: 25px;
-            color: var(--primary);
-            font-size: 1.5rem;
-            position: relative;
-            padding-bottom: 15px;
-        }
-
-        .contact-info h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background-color: var(--accent);
-            border-radius: 3px;
-        }
-
-        .contact-details {
-            margin-bottom: 30px;
-        }
-
-        .contact-item {
-            display: flex;
-            align-items: flex-start;
-            gap: 15px;
-            margin-bottom: 20px;
-        }
-
-        .contact-item i {
-            font-size: 1.2rem;
-            color: var(--primary);
-            margin-top: 3px;
-        }
-
-        .contact-text h4 {
-            font-size: 1.1rem;
-            margin-bottom: 5px;
-            color: var(--text);
-        }
-
-        .contact-text p, 
-        .contact-text a {
-            color: var(--gray);
-            font-size: 0.95rem;
-        }
-
-        .contact-text a:hover {
-            color: var(--primary);
-        }
-
-        .contact-social {
-            display: flex;
-            gap: 15px;
-        }
-
-        .contact-social a {
-            width: 40px;
-            height: 40px;
-            border-radius: 50%;
-            background-color: var(--primary-light);
-            color: var(--primary);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            transition: var(--transition);
-        }
-
-        .contact-social a:hover {
-            background-color: var(--primary);
-            color: var(--light);
-            transform: translateY(-3px);
-        }
-
-        .contact-form {
-            background-color: var(--light);
-            padding: 40px 30px;
-            border-radius: var(--border-radius);
-            box-shadow: var(--shadow);
-        }
-
-        .form-group {
-            margin-bottom: 25px;
-        }
-
-        .form-group label {
-            display: block;
-            margin-bottom: 8px;
-            font-weight: 600;
-            color: var(--text);
-        }
-
-        .form-group input,
-        .form-group textarea,
-        .form-group select {
-            width: 100%;
-            padding: 12px 15px;
-            border: 1px solid #ddd;
-            border-radius: var(--border-radius);
-            font-size: 1rem;
-            transition: var(--transition);
-            background-color: var(--secondary);
-        }
-
-        .form-group input:focus,
-        .form-group textarea:focus,
-        .form-group select:focus {
-            border-color: var(--primary);
-            outline: none;
-            box-shadow: 0 0 0 3px rgba(0, 86, 179, 0.1);
-            background-color: var(--light);
-        }
-
-        textarea {
-            resize: vertical;
-            min-height: 150px;
-        }
-
-        .form-submit {
-            text-align: center;
-        }
-
-        /* FOOTER */
-        footer {
-            background-color: var(--primary-dark);
-            color: var(--light);
-            padding: 60px 0 20px;
-        }
-
-        .footer-content {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 40px;
-            margin-bottom: 40px;
-        }
-
-        .footer-col h3 {
-            font-size: 1.3rem;
-            margin-bottom: 25px;
-            position: relative;
-            padding-bottom: 10px;
-        }
-
-        .footer-col h3::after {
-            content: '';
-            position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 50px;
-            height: 3px;
-            background-color: var(--accent);
-            border-radius: 3px;
-        }
-
-        .footer-about p {
-            margin-bottom: 20px;
-            opacity: 0.8;
-        }
-
-        .footer-links li {
-            margin-bottom: 12px;
-        }
-
-        .footer-links a {
-            opacity: 0.8;
-            transition: var(--transition);
             display: inline-block;
         }
+        .hero h1 .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, var(--accent), var(--accent-light));
+            border-radius: 999px;
+            transform: scaleX(0);
+            transform-origin: left;
+            animation: lineGrow 1.4s ease 0.6s forwards;
+        }
+        @keyframes lineGrow {
+            to {
+                transform: scaleX(1);
+            }
+        }
+        .hero p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, 0.7);
+            max-width: 460px;
+            margin-bottom: 28px;
+            line-height: 1.7;
+            animation: fadeUp 0.9s ease 0.16s both;
+        }
+        .hero .cta {
+            display: flex;
+            gap: 14px;
+            flex-wrap: wrap;
+            animation: fadeUp 0.9s ease 0.24s both;
+        }
 
-        .footer-links a:hover {
-            opacity: 1;
-            color: var(--accent);
+        .hero .hero-image {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            animation: fadeUp 0.9s ease 0.16s both;
+        }
+        .hero .hero-image .photo-frame {
+            width: 100%;
+            max-width: 380px;
+            border-radius: 24px;
+            overflow: hidden;
+            background: rgba(255, 255, 255, 0.04);
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 28px;
+            aspect-ratio: 1/1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: var(--transition);
+        }
+        .hero .hero-image .photo-frame::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 26px;
+            padding: 2px;
+            background: conic-gradient(from 0deg, transparent, rgba(96, 165, 250, 0.25), transparent, rgba(96, 165, 250, 0.25), transparent);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            animation: borderSpin 6s linear infinite;
+        }
+        @keyframes borderSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        .hero .hero-image .photo-frame img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: drop-shadow(0 8px 32px rgba(0, 0, 0, 0.2));
+            animation: floatImage 4s ease-in-out infinite;
+            border-radius: 12px;
+        }
+        @keyframes floatImage {
+            0%,
+            100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+
+        .hero .scroll-down {
+            position: absolute;
+            bottom: 28px;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255, 255, 255, 0.3);
+            font-size: 22px;
+            z-index: 1;
+            animation: scrollBounce 2.4s ease-in-out infinite;
+            transition: var(--transition);
+        }
+        .hero .scroll-down:hover {
+            color: rgba(255, 255, 255, 0.6);
+        }
+        @keyframes scrollBounce {
+            0%,
+            100% {
+                transform: translateX(-50%) translateY(0);
+            }
+            50% {
+                transform: translateX(-50%) translateY(10px);
+            }
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(32px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== BUTTONS ===== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 30px;
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            position: relative;
+            overflow: hidden;
+        }
+        .btn-primary {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        .btn-primary:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 40px rgba(255, 255, 255, 0.25);
+        }
+        .btn-primary::after {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.2), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+        .btn-primary:hover::after {
+            transform: translateX(100%);
+        }
+        .btn-outline {
+            background: transparent;
+            color: #fff;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+        }
+        .btn-outline:hover {
+            background: rgba(255, 255, 255, 0.06);
+            border-color: #fff;
+            transform: translateY(-4px);
+        }
+        .btn-outline i {
+            transition: var(--transition);
+        }
+        .btn-outline:hover i {
             transform: translateX(5px);
         }
 
-        .footer-contact li {
-            margin-bottom: 15px;
-            display: flex;
-            align-items: flex-start;
-            gap: 10px;
+        /* ===== SECTIONS ===== */
+        section.sec {
+            padding: 80px 0;
+            position: relative;
         }
-
-        .footer-contact i {
-            font-size: 1.1rem;
-            margin-top: 3px;
-            color: var(--accent);
+        section.alt {
+            background: var(--card);
         }
-
-        .footer-contact span {
-            opacity: 0.8;
-            font-size: 0.95rem;
-        }
-
-        .footer-bottom {
+        .sec-head {
             text-align: center;
-            padding-top: 20px;
-            border-top: 1px solid rgba(255, 255, 255, 0.1);
-            font-size: 0.9rem;
-            opacity: 0.7;
-        }
-
-        /* BACK TO TOP */
-        .back-to-top {
-            position: fixed;
-            bottom: 30px;
-            right: 30px;
-            width: 50px;
-            height: 50px;
-            background-color: var(--primary);
-            color: var(--light);
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.2);
-            cursor: pointer;
-            opacity: 0;
-            visibility: hidden;
-            transition: var(--transition);
-            z-index: 999;
-        }
-
-        .back-to-top.active {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .back-to-top:hover {
-            background-color: var(--primary-dark);
-            transform: translateY(-3px);
-        }
-
-        /* ANIMATIONS */
-        @keyframes bounce {
-            0%, 20%, 50%, 80%, 100% {
-                transform: translateY(0) translateX(-50%);
-            }
-            40% {
-                transform: translateY(-20px) translateX(-50%);
-            }
-            60% {
-                transform: translateY(-10px) translateX(-50%);
-            }
-        }
-
-        @keyframes fadeIn {
-            from { opacity: 0; transform: translateY(20px); }
-            to { opacity: 1; transform: translateY(0); }
-        }
-
-        /* SCROLL REVEAL */
-        .reveal {
+            max-width: 720px;
+            margin: 0 auto 44px;
             opacity: 0;
             transform: translateY(30px);
-            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+            transition: all 0.8s cubic-bezier(0.23, 1, 0.32, 1);
         }
-
-        .reveal.active {
+        .sec-head.visible {
             opacity: 1;
             transform: translateY(0);
         }
-
-        /* RESPONSIVE */
-        @media (max-width: 992px) {
-            .section {
-                padding: 80px 0;
-            }
-            
-            .section-title {
-                font-size: 2.2rem;
-                margin-bottom: 50px;
-            }
-            
-            .hero h1 {
-                font-size: 3rem;
-            }
+        .sec-head .label {
+            display: inline-block;
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--secondary);
+            text-transform: uppercase;
+            letter-spacing: 1.8px;
+            margin-bottom: 8px;
+            position: relative;
+        }
+        .sec-head .label::before,
+        .sec-head .label::after {
+            content: '';
+            display: inline-block;
+            width: 28px;
+            height: 2px;
+            background: var(--secondary);
+            vertical-align: middle;
+            margin: 0 10px;
+            border-radius: 999px;
+        }
+        .sec-head h2 {
+            font-size: clamp(26px, 3vw, 38px);
+            color: var(--primary);
+            font-weight: 800;
+            margin-bottom: 10px;
+            letter-spacing: -0.4px;
+        }
+        .sec-head p {
+            color: var(--muted);
+            font-size: 15px;
+            opacity: 0.8;
         }
 
-        @media (max-width: 768px) {
-            .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 280px;
-                height: 100vh;
-                background-color: var(--light);
-                flex-direction: column;
-                align-items: flex-start;
-                justify-content: flex-start;
-                gap: 0;
-                padding: 80px 30px 30px;
-                transition: var(--transition);
-                box-shadow: -5px 0 15px rgba(0, 0, 0, 0.1);
-            }
+        .grid {
+            display: grid;
+            gap: 28px;
+        }
+        .g-3 {
+            grid-template-columns: repeat(3, 1fr);
+        }
+        .g-2 {
+            grid-template-columns: repeat(2, 1fr);
+        }
 
-            .nav-links.active {
-                right: 0;
-            }
+        /* ===== CARDS ===== */
+        .card {
+            background: var(--card);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+            border: 1px solid var(--border);
+            position: relative;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            transform: scaleX(0);
+            transform-origin: left;
+            transition: transform 0.6s ease;
+            border-radius: 0 0 999px 999px;
+        }
+        .card:hover::before {
+            transform: scaleX(1);
+        }
+        .card:hover {
+            transform: translateY(-8px) scale(1.005);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .card .media {
+            height: 80px;
+            background: linear-gradient(135deg, var(--light), var(--border));
+            display: grid;
+            place-items: center;
+            color: var(--secondary);
+            font-size: 36px;
+            flex-shrink: 0;
+        }
+        .card .body {
+            padding: 22px 24px 24px;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+        .card h3 {
+            color: var(--primary);
+            font-size: 17px;
+            font-weight: 700;
+            margin-bottom: 8px;
+            line-height: 1.4;
+        }
+        .card p {
+            font-size: 14px;
+            color: var(--muted);
+            line-height: 1.6;
+            flex: 1;
+        }
 
-            .nav-links li {
-                width: 100%;
-            }
+        /* ===== PRAKTIKUM ===== */
+        .praktikum-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 24px 26px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            overflow: hidden;
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .praktikum-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .praktikum-card::after {
+            content: '';
+            position: absolute;
+            top: -60px;
+            right: -60px;
+            width: 160px;
+            height: 160px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.04), transparent);
+            border-radius: 50%;
+            pointer-events: none;
+        }
+        .praktikum-card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .praktikum-card .header {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+        .praktikum-card .header .icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--light);
+            color: var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            flex-shrink: 0;
+            transition: var(--transition);
+        }
+        .praktikum-card:hover .header .icon {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            transform: rotate(-6deg) scale(1.06);
+        }
+        .praktikum-card .header h3 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .praktikum-card .header .semester {
+            font-size: 11px;
+            color: var(--muted);
+            background: var(--light);
+            padding: 2px 14px;
+            border-radius: 999px;
+            font-weight: 600;
+            transition: var(--transition);
+        }
+        .praktikum-card:hover .header .semester {
+            background: var(--secondary);
+            color: #fff;
+        }
+        .praktikum-card .desc {
+            font-size: 14px;
+            color: var(--muted);
+            margin-bottom: 14px;
+            flex: 1;
+            position: relative;
+            z-index: 1;
+            line-height: 1.6;
+        }
+        .praktikum-card .info-row {
+            display: flex;
+            gap: 18px;
+            font-size: 13px;
+            color: var(--muted);
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+            position: relative;
+            z-index: 1;
+        }
+        .praktikum-card .info-row i {
+            color: var(--secondary);
+            width: 18px;
+        }
 
-            .nav-links a {
-                display: block;
-                padding: 15px 0;
-                border-bottom: 1px solid #eee;
-                width: 100%;
-            }
+        /* ===== STRUKTUR ===== */
+        .struktur-wrapper {
+            margin-top: 10px;
+        }
+        .struktur-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(190px, 1fr));
+            gap: 24px;
+        }
+        .struktur-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 22px 14px 18px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            position: relative;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .struktur-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .struktur-card:hover {
+            transform: translateY(-6px) scale(1.02);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .struktur-card .avatar {
+            width: 76px;
+            height: 76px;
+            border-radius: 50%;
+            margin: 0 auto 12px;
+            overflow: hidden;
+            border: 3px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        .struktur-card:hover .avatar {
+            border-color: var(--primary);
+            transform: scale(1.04);
+            box-shadow: 0 4px 20px rgba(59, 130, 246, 0.2);
+        }
+        .struktur-card .avatar img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .struktur-card .avatar .no-photo {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .struktur-card .divisi {
+            font-size: 11px;
+            font-weight: 600;
+            color: var(--secondary);
+            margin-bottom: 3px;
+            text-transform: uppercase;
+            letter-spacing: 0.6px;
+        }
+        .struktur-card .nama {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .struktur-card .ketua-label {
+            display: inline-block;
+            font-size: 9px;
+            font-weight: 700;
+            color: #fff;
+            background: linear-gradient(135deg, var(--secondary), var(--accent));
+            padding: 2px 14px;
+            border-radius: 999px;
+            margin-top: 6px;
+            letter-spacing: 0.5px;
+        }
 
-            .nav-links a:after {
+        /* ===== PRESTASI ===== */
+        .prestasi-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 20px 24px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            display: flex;
+            gap: 16px;
+            align-items: center;
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.6s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .prestasi-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .prestasi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .prestasi-card .avatar-prestasi {
+            width: 58px;
+            height: 58px;
+            border-radius: 50%;
+            overflow: hidden;
+            flex-shrink: 0;
+            border: 2px solid var(--secondary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--light);
+            transition: var(--transition);
+        }
+        .prestasi-card:hover .avatar-prestasi {
+            border-color: var(--primary);
+            transform: scale(1.04);
+        }
+        .prestasi-card .avatar-prestasi img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .prestasi-card .avatar-prestasi .no-photo {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary);
+        }
+        .prestasi-card .medal {
+            font-size: 28px;
+            color: var(--secondary);
+            flex-shrink: 0;
+            width: 36px;
+            text-align: center;
+            animation: medalSpin 6s linear infinite;
+        }
+        @keyframes medalSpin {
+            0% {
+                transform: rotateY(0deg);
+            }
+            100% {
+                transform: rotateY(360deg);
+            }
+        }
+        .prestasi-card .content {
+            flex: 1;
+            min-width: 0;
+        }
+        .prestasi-card .content h4 {
+            font-size: 15px;
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 1px;
+        }
+        .prestasi-card .content .nama-asisten {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--secondary);
+        }
+        .prestasi-card .content .desc {
+            font-size: 13px;
+            color: var(--muted);
+            margin-top: 2px;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        .prestasi-card .content .tahun {
+            font-size: 11px;
+            color: var(--muted);
+            margin-top: 4px;
+            display: inline-block;
+            background: var(--light);
+            padding: 2px 14px;
+            border-radius: 999px;
+        }
+
+        /* ===== CONTACT ===== */
+        .contact-card {
+            background: var(--card);
+            border-radius: var(--radius);
+            padding: 34px 32px;
+            box-shadow: var(--shadow);
+            border: 1px solid var(--border);
+            text-align: center;
+            transition: var(--transition);
+            opacity: 0;
+            transform: translateY(25px);
+            transition: all 0.7s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+        .contact-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-hover);
+            border-color: var(--accent);
+        }
+        .contact-card .contact-row {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 16px;
+            margin-bottom: 16px;
+            font-size: 15px;
+        }
+        .contact-card .contact-row .ic {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--light);
+            color: var(--secondary);
+            display: grid;
+            place-items: center;
+            font-size: 18px;
+            transition: var(--transition);
+            flex-shrink: 0;
+        }
+        .contact-card .contact-row:hover .ic {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            transform: scale(1.08) rotate(-4deg);
+        }
+        .contact-card .contact-row .val a {
+            color: var(--secondary);
+            font-weight: 500;
+            transition: var(--transition);
+        }
+        .contact-card .contact-row .val a:hover {
+            text-decoration: underline;
+            color: var(--primary);
+        }
+        .contact-card .social-row {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 8px;
+        }
+        .contact-card .social-row a {
+            width: 50px;
+            height: 50px;
+            border-radius: 14px;
+            background: var(--light);
+            color: var(--primary);
+            display: grid;
+            place-items: center;
+            transition: var(--transition);
+            border: 1px solid var(--border);
+            font-size: 20px;
+        }
+        .contact-card .social-row a:hover {
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            transform: translateY(-4px) scale(1.06);
+            border-color: var(--primary);
+            box-shadow: 0 8px 24px rgba(10, 36, 99, 0.15);
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background: var(--primary-dark);
+            color: rgba(255, 255, 255, 0.6);
+            padding: 30px 0;
+            text-align: center;
+            font-size: 14px;
+            position: relative;
+            overflow: hidden;
+        }
+        footer::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent);
+            animation: footerShine 4s ease-in-out infinite;
+        }
+        @keyframes footerShine {
+            0%,
+            100% {
+                opacity: 0.3;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+        footer .container {
+            opacity: 0.85;
+            position: relative;
+            z-index: 1;
+        }
+        footer strong {
+            color: #fff;
+        }
+
+        /* ===== TOP BUTTON ===== */
+        .top {
+            position: fixed;
+            right: 24px;
+            bottom: 24px;
+            width: 44px;
+            height: 44px;
+            border-radius: 14px;
+            background: linear-gradient(135deg, var(--primary), var(--primary-light));
+            color: #fff;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            box-shadow: 0 6px 24px rgba(10, 36, 99, 0.2);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 900;
+        }
+        .top.show {
+            opacity: 1;
+            visibility: visible;
+        }
+        .top:hover {
+            transform: translateY(-4px) scale(1.06);
+            box-shadow: 0 10px 32px rgba(10, 36, 99, 0.3);
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media (max-width: 960px) {
+            .g-3 {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .hero .hero-grid {
+                grid-template-columns: 1fr;
+                text-align: center;
+                gap: 28px;
+            }
+            .hero p {
+                margin-left: auto;
+                margin-right: auto;
+            }
+            .hero .cta {
+                justify-content: center;
+            }
+            .hero .hero-image .photo-frame {
+                max-width: 260px;
+                margin: 0 auto;
+                padding: 20px;
+            }
+            .hero-bg-glow .orb {
                 display: none;
             }
-
-            .menu-toggle {
+        }
+        @media (max-width: 720px) {
+            .nav-links {
+                display: none;
+            }
+            .menu-btn {
                 display: block;
             }
-
+            .g-3,
+            .g-2 {
+                grid-template-columns: 1fr;
+            }
+            section.sec {
+                padding: 56px 0;
+            }
             .hero {
-                min-height: 600px;
+                padding: 100px 0 50px;
+                min-height: auto;
             }
-            
-            .hero h1 {
-                font-size: 2.5rem;
+            .contact-card {
+                padding: 24px 18px;
             }
-            
-            .hero p {
-                font-size: 1.1rem;
+            .struktur-grid {
+                grid-template-columns: 1fr 1fr;
             }
-            
-            .hero-btns {
-                flex-direction: column;
-                align-items: center;
+            .prestasi-card {
+                flex-wrap: wrap;
+                justify-content: center;
+                text-align: center;
             }
-            
-            .section-title {
-                font-size: 2rem;
+            .prestasi-card .content {
+                width: 100%;
             }
         }
-
-        @media (max-width: 576px) {
-            .section {
-                padding: 60px 0;
-            }
-            
-            .section-title {
-                font-size: 1.8rem;
-                margin-bottom: 40px;
-            }
-            
-            .hero h1 {
-                font-size: 2rem;
-            }
-            
-            .hero p {
-                font-size: 1rem;
-            }
-            
-            .logo h1 {
-                font-size: 1.1rem;
-            }
-            
-            .about-card,
-            .service-card {
-                padding: 30px 20px;
-            }
-            
-            .contact-content {
+        @media (max-width: 480px) {
+            .struktur-grid {
                 grid-template-columns: 1fr;
+            }
+            .hero .hero-image .photo-frame {
+                max-width: 200px;
+                padding: 14px;
+            }
+            .logo-text h1 {
+                font-size: 13px;
+            }
+            .logo-text span {
+                font-size: 9px;
+            }
+            .logo-icon {
+                width: 36px;
+                height: 36px;
+                font-size: 15px;
             }
         }
     </style>
 </head>
 <body>
-    <!-- HEADER -->
+
+    <!-- ===== SKELETON LOADER ===== -->
+    <div class="skeleton-loader" id="skeletonLoader">
+        <div class="inner">
+            <div class="logo-pulse"><i class="fas fa-bolt"></i></div>
+            <div class="bar"></div>
+            <div style="color:rgba(255,255,255,0.3);font-size:12px;font-weight:400;letter-spacing:1px;">MEMUAT DATA</div>
+        </div>
+    </div>
+
+    <!-- ===== PARTICLES ===== -->
+    <div class="particles" id="particles"></div>
+
+    <!-- ===== HEADER ===== -->
     <header id="header">
         <div class="container">
             <nav>
                 <a href="#" class="logo">
-                    <img src="logoo.png" alt="Logo Laboratorium Konversi Energi Listrik">
+                    <div class="logo-icon">
+                        <img src="logoo.png" alt="Logo" width="40" height="40" style="border-radius:12px;">
+                    </div>
                     <div class="logo-text">
                         <h1>Laboratorium Konversi Energi Listrik</h1>
-                        <p2>Teknik Elektro Universitas Bengkulu</p>
+                        <span>Fakultas Teknik Universitas Bengkulu</span>
                     </div>
                 </a>
                 <ul class="nav-links" id="navLinks">
-                    <li><a href="#home" class="active">Beranda</a></li>
-                    <li><a href="#profil">Profil</a></li>
+                    <li><a href="#profil" class="active">Profil</a></li>
+                    <li><a href="#berita">Berita</a></li>
                     <li><a href="#praktikum">Praktikum</a></li>
                     <li><a href="#struktur">Struktur</a></li>
-                    <li><a href="#kegiatan">Kegiatan</a></li>
+                    <li><a href="#prestasi">Prestasi</a></li>
                     <li><a href="#kontak">Kontak</a></li>
                 </ul>
-                <div class="menu-toggle" id="menuToggle">
-                    <i class="fas fa-bars"></i>
-                </div>
+                <button class="menu-btn" onclick="openMenu()" aria-label="Menu"><i class="fas fa-bars"></i></button>
             </nav>
         </div>
     </header>
 
-    <!-- HERO SECTION -->
-    <section class="hero" id="home">
-        <div class="container hero-content">
-            <h1 class="reveal">
-  Laboratorium Konversi Energi Listrik 
-  <img src="logoo.png" alt="Logo" style="width:150px; height:auto; margin-left:340px;">
-</h1>
-            <p class="reveal">Pusat penelitian dan praktikum terdepan dalam bidang konversi energi listrik, 
-            mendukung pengembangan teknologi energi terbarukan dan efisiensi energi untuk masa depan yang berkelanjutan.</p>
-            <div class="hero-btns reveal">
-                <a href="#praktikum" class="btn">Lihat Praktikum <i class="fas fa-flask"></i></a>
-                <a href="#kontak" class="btn btn-outline">Hubungi Kami <i class="fas fa-envelope"></i></a>
+    <!-- ===== MOBILE MENU ===== -->
+    <div class="mobile-menu" id="mobileMenu">
+        <div class="backdrop" onclick="closeMenu()"></div>
+        <aside>
+            <div class="head">
+                <span><i class="fas fa-bolt" style="color:var(--secondary);margin-right:8px;"></i>Menu</span>
+                <button onclick="closeMenu()"><i class="fas fa-times"></i></button>
             </div>
-            <a href="#profil" class="scroll-down"><i class="fas fa-chevron-down"></i></a>
+            <ul>
+                <li><a href="#profil" onclick="closeMenu()">Profil</a></li>
+                <li><a href="#berita" onclick="closeMenu()">Berita Utama</a></li>
+                <li><a href="#praktikum" onclick="closeMenu()">Daftar Praktikum</a></li>
+                <li><a href="#struktur" onclick="closeMenu()">Struktur Kepengurusan</a></li>
+                <li><a href="#prestasi" onclick="closeMenu()">Prestasi Asisten</a></li>
+                <li><a href="#kontak" onclick="closeMenu()">Kontak</a></li>
+            </ul>
+        </aside>
+    </div>
+
+    <!-- ===== HERO ===== -->
+    <section class="hero" id="beranda">
+        <div class="hero-bg-glow">
+            <div class="orb"></div>
+            <div class="orb"></div>
+            <div class="orb"></div>
+        </div>
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="badge"><span id="heroBadge">Laboratorium Konversi Energi Listrik</span></div>
+                    <h1>Transforming <span class="highlight">Energy</span> Driving Civilization</h1>
+                    <p id="heroDesc">Laboratorium Konversi Energi Listrik adalah pusat penelitian dan pengembangan teknologi energi terbarukan dan efisiensi energi di Fakultas Teknik.</p>
+                    <div class="cta">
+                        <a href="#profil" class="btn btn-primary">Pelajari Lebih Lanjut <i class="fas fa-arrow-right"></i></a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <div class="photo-frame">
+                        <img src="https://via.placeholder.com/400x400/0a2463/ffffff?text=⚡" alt="Lab Konversi Energi" id="heroImage">
+                    </div>
+                </div>
+            </div>
+        </div>
+        <a href="#profil" class="scroll-down" aria-label="Scroll"><i class="fas fa-chevron-down"></i></a>
+    </section>
+
+    <!-- ===== PROFIL ===== -->
+    <section class="sec alt" id="profil">
+        <div class="container">
+            <div class="sec-head" id="profilHead">
+                <span class="label">Tentang Kami</span>
+                <h2 id="profilTitle">Profil Laboratorium</h2>
+                <p id="profilDesc">Laboratorium Konversi Energi Listrik berkomitmen dalam pengembangan ilmu dan teknologi di bidang konversi energi.</p>
+            </div>
+            <div class="grid g-3" id="profilContainer"></div>
         </div>
     </section>
 
-    <!-- PROFIL SECTION -->
-    <section class="section about" id="profil">
+    <!-- ===== BERITA ===== -->
+    <section class="sec" id="berita">
         <div class="container">
-            <h2 class="section-title reveal">Profil Laboratorium</h2>
-            <p class="section-subtitle reveal">Laboratorium Konversi Energi Listrik merupakan salah satu fasilitas praktikum di Jurusan Teknik Elektro, Fakultas Teknik, Universitas Bengkulu, yang digunakan untuk mendukung proses pembelajaran dan penelitian di bidang teknik tenaga listrik..</p>
-            <div class="about-content">
-                <div class="about-card reveal">
-   </section>
-    <!-- PRAKTIKUM SECTION -->
-  <section class="section services" id="praktikum">
-    <div class="container">
-        <h2 class="section-title reveal">Praktikum</h2>
-        <p class="section-subtitle reveal">Kami menyediakan berbagai modul praktikum untuk mendukung pembelajaran 
-        mahasiswa dalam memahami prinsip dasar konversi energi listrik.</p>
-        
-        <div class="services-grid">
-            
-            <div class="service-card reveal">
-                <i class="fas fa-bolt"></i>
-                <h3>Praktikum Konversi Energi Listrik</h3>
-                <p>Praktikum ini membahas prinsip dasar konversi energi listrik ke bentuk energi lain seperti mekanik, panas, dan cahaya, serta sebaliknya. Mahasiswa akan mempelajari karakteristik berbagai perangkat konversi energi.</p>
-                <a href="https://drive.google.com/drive/folders/1LYtSURU_Bq8JmO1L7PyaSVFldaOUZWTh" target="_blank" class="btn-link">📂 Lihat Modul</a>
+            <div class="sec-head" id="beritaHead">
+                <span class="label">Update</span>
+                <h2 id="beritaTitle">Berita Utama</h2>
+                <p id="beritaDesc">Informasi terbaru seputar kegiatan dan penelitian di Laboratorium Konversi Energi Listrik.</p>
             </div>
-
-            <div class="service-card reveal">
-                <i class="fas fa-cogs"></i>
-                <h3>Praktikum Mesin-Mesin Listrik</h3>
-                <p>Praktikum ini mempelajari prinsip kerja, pengujian, dan karakteristik berbagai mesin listrik (DC dan AC). Mahasiswa akan mengamati performa mesin, mengukur parameter kelistrikan, dan memahami aplikasinya di industri.</p>
-                <a href="https://drive.google.com/drive/folders/1l3_DXq7vESzAooF6ikFQ3YoV8JeRoBsA" target="_blank" class="btn-link">📂 Lihat Modul</a>
-            </div>
-
-            <div class="service-card reveal">
-                <i class="fas fa-microchip"></i>
-                <h3>Praktikum Elektronika Daya</h3>
-                <p>Praktikum ini membahas prinsip dan penerapan perangkat elektronika daya seperti thyristor, MOSFET, dan IGBT pada rangkaian penyearah, inverter, dan konverter. Mahasiswa akan merancang dan menganalisis sistem konversi daya.</p>
-                <a href="https://drive.google.com/drive/folders/1RI1sHNR99m7rvYRFTR6Ukd-rJw8Acg3R" target="_blank" class="btn-link">📂 Lihat Modul</a>
-            </div>
-
+            <div class="grid g-3" id="beritaContainer"></div>
         </div>
-    </div>
-</section>
+    </section>
 
-    <!-- STRUKTUR LABORATORIUM -->
-    <section class="section team" id="struktur">
+    <!-- ===== PRAKTIKUM ===== -->
+    <section class="sec alt" id="praktikum">
         <div class="container">
-            <h2 class="section-title reveal">Struktur Laboratorium</h2>
-            <p class="section-subtitle reveal">Tim profesional kami siap mendukung kegiatan penelitian dan praktikum 
-            di Laboratorium Konversi Energi Listrik.</p>
-            <div class="team-grid">
-                <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="Foto Ibu Ika.JPG" alt="Kepala Laboratorium">
-                    </div>
-                    <div class="team-content">
-                        <h3>Ir. Ika Novia Anggraini, S.T., M.Eng.</h3>
-                        <p class="position">Kepala Laboratorium</p>
-                        <p>Spesialisasi: Sistem Tenaga Listrik dan Energi Terbarukan</p>
-                        <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="Rizki.JPG" alt="Koordinator Laboratorium">
-                    </div>
-                    <div class="team-content">
-                        <h3>Rizki Fitrio Dwinovriansyah</h3>
-                        <p class="position">Koordinator Laboratorium</p>
-                        <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="Marco.JPG" alt="Sekretaris">
-                    </div>
-                    <div class="team-content">
-                        <h3>Marco Gabriel Damanik</h3>
-                        <p class="position">Sekretaris</p>
-                        <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="Feb.JPG" alt="Bendahara">
-                    </div>
-                    <div class="team-content">
-                        <h3>Febriansyah</h3>
-                        <p class="position">Bendahara</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="rafi.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Rafi Nurhakim</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="char.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Charles Bonar Sirait</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="rafem.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Muhammad Rafemas Saputra</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="wid.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Wido Saragih</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="mik.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Miko Kristian</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="masa.jpg" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Masayu Anissa Zahra</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="Muhamad Syaipullah .JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Muhamad Syaipullah</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="ren.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Rendi Yudha Frendika</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="yol.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Yolan Futra</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="zahiro.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Zahiroh Alfiyah Sa'adah</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="abi.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Abiy Raihan Putra Effendi</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                 <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="thes.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Thesa Fitriani</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-                  <div class="team-card reveal">
-                    <div class="team-img">
-                        <img src="adit.JPG" alt="Anggota">
-                    </div>
-                    <div class="team-content">
-                        <h3>Filda Aditia</h3>
-                        <p class="position">Anggota</p>
-                            <div class="team-social">
-                        </div>
-                    </div>
-                </div>
-             </div>
-        </section>
-    <!-- KEGIATAN LABORATORIUM -->
-    <section class="section gallery" id="kegiatan">
+            <div class="sec-head" id="praktikumHead">
+                <span class="label">Akademik</span>
+                <h2 id="praktikumTitle">Daftar Praktikum</h2>
+                <p id="praktikumDesc">Daftar mata praktikum yang diselenggarakan di Laboratorium Konversi Energi Listrik.</p>
+            </div>
+            <div class="grid g-3" id="praktikumContainer"></div>
+        </div>
+    </section>
+
+    <!-- ===== STRUKTUR ===== -->
+    <section class="sec" id="struktur">
         <div class="container">
-            <h2 class="section-title reveal">Kegiatan Laboratorium</h1>
-            <p class="section-subtitle reveal">Berbagai kegiatan penelitian, praktikum, dan pengabdian masyarakat 
-            yang telah kami lakukan.</p>
-            <div class="gallery-grid">
-                <div class="gallery-item reveal">
-                    <img src="enkov.jpg" alt="Praktikum Konversi Energi Listrik">
-                    <div class="gallery-overlay">
-                        <h3>Praktikum Konversi Energi Listrik</h3>
+            <div class="sec-head" id="strukturHead">
+                <span class="label">Organisasi</span>
+                <h2 id="strukturTitle">Struktur Kepengurusan</h2>
+                <p id="strukturDesc">Susunan pengurus dan staf Laboratorium Konversi Energi Listrik.</p>
+            </div>
+            <div class="struktur-wrapper" id="strukturContainer"></div>
+        </div>
+    </section>
+
+    <!-- ===== PRESTASI ===== -->
+    <section class="sec alt" id="prestasi">
+        <div class="container">
+            <div class="sec-head" id="prestasiHead">
+                <span class="label">Pencapaian</span>
+                <h2 id="prestasiTitle">Prestasi Asisten</h2>
+                <p id="prestasiDesc">Berbagai prestasi yang telah diraih oleh asisten laboratorium dalam berbagai kompetisi dan kegiatan akademik.</p>
+            </div>
+            <div class="grid g-2" id="prestasiContainer"></div>
+        </div>
+    </section>
+
+    <!-- ===== KONTAK ===== -->
+    <section class="sec" id="kontak">
+        <div class="container">
+            <div class="sec-head" id="kontakHead">
+                <span class="label">Hubungi Kami</span>
+                <h2 id="kontakTitle">Kontak</h2>
+                <p id="kontakDesc">Hubungi kami melalui email atau media sosial berikut.</p>
+            </div>
+            <div class="grid" style="grid-template-columns:1fr;max-width:500px;margin:0 auto;">
+                <div class="contact-card" id="contactCard">
+                    <!-- Email -->
+                    <div class="contact-row">
+                        <div class="ic"><i class="fas fa-envelope"></i></div>
+                        <div class="val"><a href="mailto:lab.konversi@teknik.ac.id" id="email">lab.konversi@teknik.ac.id</a></div>
                     </div>
-                </div>
-                <div class="gallery-item reveal">
-                    <img src="MESIN.jpg" alt="Praktikum Mesin-Mesin Listrik">
-                    <div class="gallery-overlay">
-                        <h3>Praktikum Mesin-Mesin Listrik</h3>
+                    <!-- Instagram -->
+                    <div class="contact-row" style="margin-bottom:0;">
+                        <div class="ic"><i class="fab fa-instagram"></i></div>
+                        <div class="val"><a href="#" id="sosmedInstagram" target="_blank">@lab_konversi</a></div>
                     </div>
-                </div>
-                <div class="gallery-item reveal">
-                    <img src="elektronika day.jpg" alt="Pelatihan Elektronika Daya">
-                    <div class="gallery-overlay">
-                        <h3>Pelatihan Elektronika Daya</h3>
-                    </div>
-                </div>
-                <div class="gallery-item reveal">
-                    <img src="pengabdian.jpg" alt="Pemasangan Panel Surya">
-                    <div class="gallery-overlay">
-                        <h3>Pemasangan Panel Surya</h3>
-                    </div>
-                </div>
-                <div class="gallery-item reveal">
-                    <img src="pen asisten.jpg" alt="Pendaftaran Asisten Baru 2025">
-                    <div class="gallery-overlay">
-                        <h3>Pendaftaran Asisten Baru 2025</h3>
-                    </div>
-                </div>
-                <div class="gallery-item reveal">
-                    <img src="plts cirata 1.jpg" alt="ENKOV KNOWLEDGE">
-                    <div class="gallery-overlay">
-                        <h3>ENKOV KNOWLEDGE</h3>
+                    <!-- Social icons (optional, but we keep only IG as per request) -->
+                    <div class="social-row" style="margin-top:16px;">
+                        <a href="#" id="sosmedInstagramIcon" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- KONTAK SECTION -->
-    <section class="section contact" id="kontak">
-        <div class="container">
-            <h2 class="section-title reveal">Hubungi Kami</h1>
-            <p class="section-subtitle reveal">Silakan hubungi kami untuk informasi lebih lanjut tentang laboratorium, 
-            penelitian, atau kerja sama.</p>
-            <div class="contact-content reveal">
-                <div class="contact-info">
-                    <h3>Informasi Kontak</h3>
-                    <div class="contact-details">
-                        <div class="contact-item">
-                            <i class="fas fa-map-marker-alt"></i>
-                            <div class="contact-text">
-                                <h4>Alamat</h4>
-                                <p>Gedung Program Studi Teknik Elektro Lt. 1<br>
-                               </p>
-                            </div>
-                        </div>
-                        <div class="contact-item">
-                            <i class="fas fa-phone-alt"></i>
-                            <div class="contact-text">
-                                <h4>Telepon</h4>
-                                <a href="tel:085378018676">085378018676</a>
-                            </div>
-                        </div>
-                      <div class="contact-item">
-    <i class="fas fa-envelope"></i>
-    <div class="contact-text">
-        <h4>Email</h4>
-        <a href="mailto:asistenenkov2020@gmail.com">
-            asistenenkov2020@gmail.com
-        </a>
-    </div>
-</div>
-                        <div class="contact-item">
-                            <i class="fas fa-clock"></i>
-                            <div class="contact-text">
-                                <h4>Jam Operasional</h4>
-                                <p>Senin - Jumat: 08.00 - 16.00 WIB<br>
-                                Sabtu: 08.00 - 12.00 WIB</p>
-                            </div>
-                        </div>
-                    </div>
-                    <h4 class="mb-4">Ikuti Kami</h4>
-                    <div class="contact-item">
-            <i class="fab fa-instagram"></i>
-             <div class="contact-text">
-         <h4>Instagram</h4>
-            <a href="https://www.instagram.com/labkonversienergilistrikunib" target="_blank">
-            labkonversienergilistrikunib
-            </a>
-            </div>
-            </div>
-            <div class="contact-item">
-    <i class="fas fa-link"></i>
-    <div class="contact-text">
-        <h4>Linktree</h4>
-        <a href="https://linktr.ee/LabKonversiEnergiListrik" target="_blank">
-            linktr.ee/LabKonversiEnergiListrik
-        </a>
-    </div>
-</div>
-
-                <div class="contact-form">
-                    <h3>Kirim Pesan</h3>
-                    <form id="contactForm">
-                        <div class="form-group">
-                            <label for="name">Nama Lengkap</label>
-                            <input type="text" id="name" name="name" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="email">Email</label>
-                            <input type="email" id="email" name="email" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="subject">Subjek</label>
-                            <input type="text" id="subject" name="subject" required>
-                        </div>
-                        <div class="form-group">
-                            <label for="message">Pesan</label>
-                            <textarea id="message" name="message" required></textarea>
-                        </div>
-                        <div class="form-submit">
-                            <button type="submit" class="btn">Kirim Pesan <i class="fas fa-paper-plane"></i></button>
-                        </div>
-                    </form>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- FOOTER -->
+    <!-- ===== FOOTER ===== -->
     <footer>
-        <div class="container">
-            <div class="footer-content">
-                <div class="footer-col footer-about">
-                    <h3>Tentang Kami</h3>
-                    <p>Laboratorium Konversi Energi Listrik merupakan bagian dari Fakultas Teknik Universitas Bengkulu yang berfokus pada penelitian dan pengembangan teknologi konversi energi listrik dan energi terbarukan.</p>
-                    <div class="footer-social">
-                    </div>
-                </div>
-                <div class="footer-col footer-links">
-                    <h3>Tautan Cepat</h3>
-                    <ul>
-                        <li><a href="#home">Beranda</a></li>
-                        <li><a href="#profil">Profil</a></li>
-                        <li><a href="#praktikum">Praktikum</a></li>
-                        <li><a href="#struktur">Struktur</a></li>
-                        <li><a href="#kegiatan">Kegiatan</a></li>
-                        <li><a href="#kontak">Kontak</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col footer-links">
-                    <h3>Praktikum</h3>
-                    <ul>
-                        <li><a href="#">Konversi Energi Listrik</a></li>
-                        <li><a href="#">Mesin-Mesin Listrik</a></li>
-                        <li><a href="#">Elektronika Daya</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col footer-contact">
-                    <h3>Kontak</h3>
-                    <ul>
-                        <li>
-                            <i class="fas fa-map-marker-alt"></i>
-                            <span>Gedung Program Studi Teknik Elektro Lt. 1</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-phone-alt"></i>
-                            <span>085378018676</span>
-                        </li>
-                        <li>
-                            <i class="fas fa-envelope"></i>
-                            <span>asistenenkov2020@gmail.com</span>
-                        </li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2025 Laboratorium Konversi Energi Listrik - Universitas Bengkulu. All Rights Reserved.</p>
-            </div>
-        </div>
+        <div class="container" id="footerText">© 2025 Laboratorium Konversi Energi Listrik - Fakultas Teknik. All rights reserved.</div>
     </footer>
 
-    <!-- BACK TO TOP BUTTON -->
-    <a href="#" class="back-to-top" id="backToTop"><i class="fas fa-arrow-up"></i></a>
+    <!-- ===== TOP BUTTON ===== -->
+    <button class="top" id="topBtn" onclick="window.scrollTo({top:0,behavior:'smooth'})" aria-label="Ke atas"><i class="fas fa-arrow-up"></i></button>
 
-    <!-- SCRIPTS -->
+    <!-- ===== SCRIPTS ===== -->
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js">
+    </script>
     <script>
-        // Mobile Menu Toggle
-        const menuToggle = document.getElementById('menuToggle');
-        const navLinks = document.getElementById('navLinks');
-        const navItems = document.querySelectorAll('.nav-links a');
+        // ====================================================
+        // PARTICLES
+        // ====================================================
+        (function createParticles() {
+            const container = document.getElementById('particles');
+            const count = 20;
+            for (let i = 0; i < count; i++) {
+                const p = document.createElement('div');
+                p.className = 'particle';
+                const size = 2 + Math.random() * 5;
+                p.style.width = size + 'px';
+                p.style.height = size + 'px';
+                p.style.left = Math.random() * 100 + '%';
+                p.style.animationDuration = (14 + Math.random() * 22) + 's';
+                p.style.animationDelay = (Math.random() * 18) + 's';
+                container.appendChild(p);
+            }
+        })();
 
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-            menuToggle.querySelector('i').classList.toggle('fa-times');
-            document.body.classList.toggle('no-scroll');
-        });
-
-        // Close mobile menu when clicking on a link
-        navItems.forEach(item => {
-            item.addEventListener('click', () => {
-                if (navLinks.classList.contains('active')) {
-                    navLinks.classList.remove('active');
-                    menuToggle.querySelector('i').classList.remove('fa-times');
-                    document.body.classList.remove('no-scroll');
+        // ====================================================
+        // INTERSECTION OBSERVER
+        // ====================================================
+        const revealObserver = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
                 }
             });
+        }, {
+            threshold: 0.08,
+            rootMargin: '0px 0px -40px 0px'
         });
 
-        // Sticky Header
-        window.addEventListener('scroll', () => {
-            const header = document.getElementById('header');
-            header.classList.toggle('scrolled', window.scrollY > 50);
-        });
+        // ====================================================
+        // GOOGLE SHEETS CONFIG
+        // ====================================================
+        const CONFIG = {
+            INFO: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=1770882033&single=true&output=csv`,
+            PROFIL: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=1248103386&single=true&output=csv`,
+            BERITA: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=1822834989&single=true&output=csv`,
+            PRAKTIKUM: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=1198663494&single=true&output=csv`,
+            STRUKTUR: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=475028590&single=true&output=csv`,
+            PRESTASI: `https://docs.google.com/spreadsheets/d/e/2PACX-1vSiycxfIBhy7oWGTPbKB6F-cXrkeQMXQVTHzCE9IgLUQB7-vhU2HTrRz3tU6o6qLNKoMmZgq4U6ILan/pub?gid=1772105772&single=true&output=csv`
+        };
 
-        // Smooth Scrolling
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                
-                const targetId = this.getAttribute('href');
-                const targetElement = document.querySelector(targetId);
-                
-                if (targetElement) {
-                    window.scrollTo({
-                        top: targetElement.offsetTop - 80,
-                        behavior: 'smooth'
-                    });
+        const CACHE_KEY = 'lab_konversi_cache';
+        const CACHE_TTL = 5 * 60 * 1000;
+
+        function getCachedData() {
+            try {
+                const cached = localStorage.getItem(CACHE_KEY);
+                if (!cached) return null;
+                const data = JSON.parse(cached);
+                if (Date.now() - data.timestamp > CACHE_TTL) return null;
+                return data.payload;
+            } catch { return null; }
+        }
+
+        function setCachedData(payload) {
+            try {
+                localStorage.setItem(CACHE_KEY, JSON.stringify({ timestamp: Date.now(), payload }));
+            } catch {}
+        }
+
+        function convertGoogleDriveUrl(url) {
+            if (!url) return '';
+            if (url.includes('uc?export=view&id=')) return url;
+            const patterns = [
+                /\/file\/d\/([^\/]+)\//,
+                /\/uc\?id=([^&]+)/,
+                /id=([^&]+)/
+            ];
+            for (const pattern of patterns) {
+                const match = url.match(pattern);
+                if (match) {
+                    return `https://drive.google.com/uc?export=view&id=${match[1]}`;
                 }
+            }
+            return url;
+        }
 
-                // Update active nav link
-                navItems.forEach(item => {
-                    item.classList.remove('active');
+        function parseCSV(csv) {
+            const lines = csv.split('\n').filter(line => line.trim() !== '');
+            if (lines.length < 2) return [];
+            const headers = parseCSVLine(lines[0]);
+            const result = [];
+            for (let i = 1; i < lines.length; i++) {
+                const values = parseCSVLine(lines[i]);
+                const obj = {};
+                headers.forEach((header, index) => {
+                    obj[header] = values[index] || '';
                 });
-                this.classList.add('active');
-            });
-        });
+                result.push(obj);
+            }
+            return result;
+        }
 
-        // Set active nav link based on scroll position
-        const sections = document.querySelectorAll('section');
-        
-        window.addEventListener('scroll', () => {
+        function parseCSVLine(line) {
+            const result = [];
             let current = '';
-            
+            let inQuotes = false;
+            for (let i = 0; i < line.length; i++) {
+                const char = line[i];
+                if (char === '"') inQuotes = !inQuotes;
+                else if (char === ',' && !inQuotes) {
+                    result.push(current.trim());
+                    current = '';
+                } else current += char;
+            }
+            result.push(current.trim());
+            return result;
+        }
+
+        // ====================================================
+        // UPDATE FUNCTIONS
+        // ====================================================
+
+        function updateInfo(data) {
+            const info = {};
+            data.forEach(item => { info[item.Key] = item.Value; });
+
+            document.getElementById('heroBadge').textContent = info.hero_badge || 'Laboratorium Konversi Energi Listrik';
+            document.getElementById('heroDesc').textContent = info.hero_desc ||
+                'Laboratorium Konversi Energi Listrik adalah pusat penelitian dan pengembangan teknologi energi terbarukan dan efisiensi energi di Fakultas Teknik.';
+            if (info.hero_image) document.getElementById('heroImage').src = info.hero_image;
+
+            document.getElementById('profilTitle').textContent = info.profil_title || 'Profil Laboratorium';
+            document.getElementById('profilDesc').textContent = info.profil_desc ||
+                'Laboratorium Konversi Energi Listrik berkomitmen dalam pengembangan ilmu dan teknologi di bidang konversi energi.';
+
+            document.getElementById('beritaTitle').textContent = info.berita_title || 'Berita Utama';
+            document.getElementById('beritaDesc').textContent = info.berita_desc ||
+                'Informasi terbaru seputar kegiatan dan penelitian di Laboratorium Konversi Energi Listrik.';
+
+            document.getElementById('praktikumTitle').textContent = info.praktikum_title || 'Daftar Praktikum';
+            document.getElementById('praktikumDesc').textContent = info.praktikum_desc ||
+                'Daftar mata praktikum yang diselenggarakan di Laboratorium Konversi Energi Listrik.';
+
+            document.getElementById('strukturTitle').textContent = info.struktur_title || 'Struktur Kepengurusan';
+            document.getElementById('strukturDesc').textContent = info.struktur_desc ||
+                'Susunan pengurus dan staf Laboratorium Konversi Energi Listrik.';
+
+            document.getElementById('prestasiTitle').textContent = info.prestasi_title || 'Prestasi Asisten';
+            document.getElementById('prestasiDesc').textContent = info.prestasi_desc ||
+                'Berbagai prestasi yang telah diraih oleh asisten laboratorium dalam berbagai kompetisi dan kegiatan akademik.';
+
+            document.getElementById('kontakTitle').textContent = info.kontak_title || 'Kontak';
+            document.getElementById('kontakDesc').textContent = info.kontak_desc ||
+                'Hubungi kami melalui email atau media sosial berikut.';
+
+            if (info.email) {
+                document.getElementById('email').textContent = info.email;
+                document.getElementById('email').href = `mailto:${info.email}`;
+            }
+            if (info.instagram) {
+                const igLink = document.getElementById('sosmedInstagram');
+                const igIcon = document.getElementById('sosmedInstagramIcon');
+                if (igLink) igLink.href = info.instagram;
+                if (igIcon) igIcon.href = info.instagram;
+            }
+            if (info.footer_text) document.getElementById('footerText').textContent = info.footer_text;
+        }
+
+        function updateProfil(data) {
+            const container = document.getElementById('profilContainer');
+            if (data.length === 0) {
+                container.innerHTML =
+                    `<p style="text-align:center;grid-column:1/-1;color:var(--muted);padding:20px;">Belum ada data profil.</p>`;
+                return;
+            }
+            const icons = ['fa-building', 'fa-users', 'fa-microscope'];
+            container.innerHTML = data.slice(0, 3).map((item, idx) => `
+                    <div class="card" data-reveal>
+                        <div class="media"><i class="fas ${icons[idx % icons.length]}"></i></div>
+                        <div class="body">
+                            <h3>${item['Judul'] || 'Informasi'}</h3>
+                            <p>${item['Deskripsi'] || ''}</p>
+                        </div>
+                    </div>
+                `).join('');
+            container.querySelectorAll('.card').forEach(el => revealObserver.observe(el));
+        }
+
+        function updateBerita(data) {
+            const container = document.getElementById('beritaContainer');
+            if (data.length === 0) {
+                container.innerHTML =
+                    `<p style="text-align:center;grid-column:1/-1;color:var(--muted);padding:20px;">Belum ada berita terbaru.</p>`;
+                return;
+            }
+            const latest = data.slice(0, 3);
+            container.innerHTML = latest.map((item) => {
+                let fotoUrl = item['Foto'] || item['Gambar'] || '';
+                if (fotoUrl) fotoUrl = convertGoogleDriveUrl(fotoUrl);
+                const hasImage = fotoUrl && fotoUrl.trim() !== '' &&
+                    (fotoUrl.startsWith('http://') || fotoUrl.startsWith('https://'));
+                let imgHtml = hasImage ?
+                    `<img src="${fotoUrl}" alt="${item['Judul'] || 'Berita'}" loading="lazy" onerror="this.style.display='none';this.parentElement.innerHTML='<div class=\\'no-image\\'><i class=\\'fas fa-newspaper\\'></i></div>';">` :
+                    `<div class="no-image"><i class="fas fa-newspaper"></i></div>`;
+
+                const link = item['Link'] || '';
+                const hasLink = link && link.trim() !== '';
+
+                return `
+                        <article class="card" data-reveal>
+                            <div class="media" style="height:200px;background:var(--light);font-size:48px;color:var(--primary);">${imgHtml}</div>
+                            <div class="body">
+                                <span class="tag">Berita</span>
+                                <h3>${item['Judul'] || 'Berita'}</h3>
+                                <p>${item['Deskripsi'] || 'Tidak ada deskripsi'}</p>
+                                <div class="meta" style="margin-top:auto;display:flex;justify-content:space-between;font-size:12px;color:var(--muted);padding-top:12px;border-top:1px solid var(--border);">
+                                    ${item['Tanggal'] ? `<span><i class="far fa-calendar"></i> ${item['Tanggal']}</span>` : ''}
+                                </div>
+                                ${hasLink ? `<a href="${link}" target="_blank" rel="noopener" class="btn-link" style="display:inline-flex;align-items:center;gap:8px;margin-top:10px;padding:8px 22px;background:linear-gradient(135deg,var(--primary),var(--primary-light));color:#fff;border-radius:10px;font-weight:600;font-size:13px;transition:var(--transition);align-self:flex-start;border:none;cursor:pointer;"><i class="fas fa-external-link-alt"></i> Lihat Selengkapnya</a>` : ''}
+                            </div>
+                        </article>
+                    `;
+            }).join('');
+            container.querySelectorAll('.card').forEach(el => revealObserver.observe(el));
+        }
+
+        function updatePraktikum(data) {
+            const container = document.getElementById('praktikumContainer');
+            if (data.length === 0) {
+                container.innerHTML =
+                    `<p style="text-align:center;grid-column:1/-1;color:var(--muted);padding:20px;">Belum ada data praktikum.</p>`;
+                return;
+            }
+            const icons = ['fa-flask', 'fa-bolt', 'fa-microchip', 'fa-cogs'];
+            container.innerHTML = data.slice(0, 3).map((item, idx) => `
+                    <div class="praktikum-card" data-reveal>
+                        <div class="header">
+                            <div class="icon"><i class="fas ${icons[idx % icons.length]}"></i></div>
+                            <div>
+                                <h3>${item['Nama Praktikum'] || 'Praktikum'}</h3>
+                                <span class="semester">${item['Semester'] || 'Semester'}</span>
+                            </div>
+                        </div>
+                        <p class="desc">${item['Deskripsi'] || ''}</p>
+                        <div class="info-row">
+                            <span><i class="fas fa-clock"></i> ${item['Jam'] || 'Jam'}</span>
+                            <span><i class="fas fa-user"></i> ${item['SKS'] || 'SKS'}</span>
+                        </div>
+                    </div>
+                `).join('');
+            container.querySelectorAll('.praktikum-card').forEach(el => revealObserver.observe(el));
+        }
+
+        function updateStruktur(data) {
+            const container = document.getElementById('strukturContainer');
+            if (data.length === 0) {
+                container.innerHTML =
+                    `<p style="text-align:center;color:var(--muted);padding:20px;">Belum ada data struktur kepengurusan.</p>`;
+                return;
+            }
+
+            const urutan = ['Kepala Laboratorium', 'Koordinator Laboratorium', 'Sekretaris', 'Bendahara'];
+            const divisiList = ['Divisi Penelitian', 'Divisi Pengabdian', 'Divisi Pendidikan', 'Divisi Kerjasama'];
+
+            const grouped = {};
+            data.forEach(item => {
+                const jabatan = item['Jabatan'] || 'Lainnya';
+                if (!grouped[jabatan]) grouped[jabatan] = [];
+                grouped[jabatan].push({
+                    nama: item['Nama'] || 'Anggota',
+                    foto: item['Foto'] || ''
+                });
+            });
+
+            let html = `<div class="struktur-grid">`;
+
+            urutan.forEach(jabatan => {
+                if (grouped[jabatan]) {
+                    grouped[jabatan].forEach(person => {
+                        html += generateStrukturCard(jabatan, person.nama, person.foto);
+                    });
+                    delete grouped[jabatan];
+                }
+            });
+
+            divisiList.forEach(divisi => {
+                const ketuaKey = `Ketua ${divisi}`;
+                if (grouped[ketuaKey]) {
+                    grouped[ketuaKey].forEach(person => {
+                        html += generateStrukturCard(divisi, person.nama, person.foto, true);
+                    });
+                    delete grouped[ketuaKey];
+                }
+                if (grouped[divisi]) {
+                    grouped[divisi].forEach(person => {
+                        html += generateStrukturCard(divisi, person.nama, person.foto);
+                    });
+                    delete grouped[divisi];
+                }
+            });
+
+            Object.keys(grouped).forEach(jabatan => {
+                grouped[jabatan].forEach(person => {
+                    html += generateStrukturCard(jabatan, person.nama, person.foto);
+                });
+            });
+
+            html += `</div>`;
+            container.innerHTML = html;
+            container.querySelectorAll('.struktur-card').forEach(el => revealObserver.observe(el));
+        }
+
+        function generateStrukturCard(jabatan, nama, foto, isKetua = false) {
+            let fotoHtml = '';
+            if (foto && foto.trim() !== '') {
+                const fotoUrl = convertGoogleDriveUrl(foto);
+                fotoHtml =
+                    `<img src="${fotoUrl}" alt="${nama}" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'no-photo\\'>${nama.charAt(0)}</span>';">`;
+            } else {
+                fotoHtml = `<span class="no-photo">${nama.charAt(0)}</span>`;
+            }
+
+            const ketuaLabel = isKetua ? `<div class="ketua-label">Ketua</div>` : '';
+
+            return `
+                    <div class="struktur-card" data-reveal>
+                        <div class="avatar">${fotoHtml}</div>
+                        <div class="divisi">${jabatan}</div>
+                        <div class="nama">${nama}</div>
+                        ${ketuaLabel}
+                    </div>
+                `;
+        }
+
+        function updatePrestasi(data) {
+            const container = document.getElementById('prestasiContainer');
+            if (data.length === 0) {
+                container.innerHTML =
+                    `<p style="text-align:center;grid-column:1/-1;color:var(--muted);padding:20px;">Belum ada data prestasi.</p>`;
+                return;
+            }
+            const medals = ['fa-trophy', 'fa-medal', 'fa-award', 'fa-star'];
+            container.innerHTML = data.slice(0, 4).map((item, idx) => {
+                const nama = item['Nama Asisten'] || 'Asisten';
+                const foto = item['Foto'] || '';
+                let fotoHtml = '';
+                if (foto && foto.trim() !== '') {
+                    const fotoUrl = convertGoogleDriveUrl(foto);
+                    fotoHtml =
+                        `<img src="${fotoUrl}" alt="${nama}" onerror="this.style.display='none';this.parentElement.innerHTML='<span class=\\'no-photo\\'>${nama.charAt(0)}</span>';">`;
+                } else {
+                    fotoHtml = `<span class="no-photo">${nama.charAt(0)}</span>`;
+                }
+
+                return `
+                        <div class="prestasi-card" data-reveal>
+                            <div class="avatar-prestasi">${fotoHtml}</div>
+                            <div class="medal"><i class="fas ${medals[idx % medals.length]}"></i></div>
+                            <div class="content">
+                                <h4>${item['Judul Prestasi'] || 'Prestasi'}</h4>
+                                <div class="nama-asisten">${nama}</div>
+                                <p class="desc">${item['Deskripsi'] || ''}</p>
+                                <span class="tahun"><i class="far fa-calendar-alt"></i> ${item['Tahun'] || 'Tahun'}</span>
+                            </div>
+                        </div>
+                    `;
+            }).join('');
+            container.querySelectorAll('.prestasi-card').forEach(el => revealObserver.observe(el));
+        }
+
+        // ====================================================
+        // LOAD DATA
+        // ====================================================
+
+        async function loadData() {
+            const cached = getCachedData();
+            if (cached) {
+                applyData(cached);
+                hideLoader();
+                return;
+            }
+
+            try {
+                const [infoRes, profilRes, beritaRes, praktikumRes, strukturRes, prestasiRes] = await Promise.all([
+                    axios.get(CONFIG.INFO, { timeout: 8000 }),
+                    axios.get(CONFIG.PROFIL, { timeout: 8000 }),
+                    axios.get(CONFIG.BERITA, { timeout: 8000 }),
+                    axios.get(CONFIG.PRAKTIKUM, { timeout: 8000 }),
+                    axios.get(CONFIG.STRUKTUR, { timeout: 8000 }),
+                    axios.get(CONFIG.PRESTASI, { timeout: 8000 })
+                ]);
+
+                const payload = {
+                    info: parseCSV(infoRes.data),
+                    profil: parseCSV(profilRes.data),
+                    berita: parseCSV(beritaRes.data),
+                    praktikum: parseCSV(praktikumRes.data),
+                    struktur: parseCSV(strukturRes.data),
+                    prestasi: parseCSV(prestasiRes.data)
+                };
+
+                setCachedData(payload);
+                applyData(payload);
+                hideLoader();
+
+            } catch (error) {
+                console.warn('Gagal memuat data dari Google Sheets:', error);
+                const stale = localStorage.getItem(CACHE_KEY);
+                if (stale) {
+                    try {
+                        const parsed = JSON.parse(stale);
+                        applyData(parsed.payload);
+                        hideLoader();
+                        return;
+                    } catch {}
+                }
+                hideLoader();
+                document.querySelector('.skeleton-loader .inner').innerHTML = `
+                        <i class="fas fa-exclamation-circle" style="font-size:32px;color:#f87171;"></i>
+                        <div style="color:rgba(255,255,255,0.6);font-size:14px;">Gagal memuat data, silakan refresh</div>
+                        <button onclick="location.reload()" style="padding:10px 28px;background:var(--secondary);color:#fff;border:none;border-radius:10px;cursor:pointer;font-weight:600;">Muat Ulang</button>
+                    `;
+            }
+        }
+
+        function applyData(payload) {
+            updateInfo(payload.info);
+            updateProfil(payload.profil);
+            updateBerita(payload.berita);
+            updatePraktikum(payload.praktikum);
+            updateStruktur(payload.struktur);
+            updatePrestasi(payload.prestasi);
+
+            document.querySelectorAll('.sec-head').forEach(el => revealObserver.observe(el));
+            const contactCard = document.getElementById('contactCard');
+            if (contactCard) revealObserver.observe(contactCard);
+        }
+
+        function hideLoader() {
+            const loader = document.getElementById('skeletonLoader');
+            loader.classList.add('hidden');
+            setTimeout(() => { loader.style.display = 'none'; }, 900);
+        }
+
+        // ====================================================
+        // NAVIGATION
+        // ====================================================
+
+        const header = document.getElementById('header');
+        const topBtn = document.getElementById('topBtn');
+        const navLinks = document.querySelectorAll('.nav-links a');
+        const sections = document.querySelectorAll('section[id]');
+
+        window.addEventListener('scroll', () => {
+            const y = window.scrollY;
+            if (y > 40) header.classList.add('scrolled');
+            else header.classList.remove('scrolled');
+            if (y > 400) topBtn.classList.add('show');
+            else topBtn.classList.remove('show');
+
+            let current = '';
             sections.forEach(section => {
-                const sectionTop = section.offsetTop;
-                const sectionHeight = section.clientHeight;
-                
-                if (pageYOffset >= sectionTop - 100) {
+                const top = section.offsetTop - 130;
+                if (y >= top) {
                     current = section.getAttribute('id');
                 }
             });
-            
-            navItems.forEach(item => {
-                item.classList.remove('active');
-                if (item.getAttribute('href') === `#${current}`) {
-                    item.classList.add('active');
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === `#${current}`) {
+                    link.classList.add('active');
                 }
             });
         });
 
-        // Scroll Reveal Animation
-        function reveal() {
-            const reveals = document.querySelectorAll('.reveal');
-            const windowHeight = window.innerHeight;
-            const revealPoint = 150;
-            
-            reveals.forEach(reveal => {
-                const revealTop = reveal.getBoundingClientRect().top;
-                
-                if (revealTop < windowHeight - revealPoint) {
-                    reveal.classList.add('active');
-                } else {
-                    reveal.classList.remove('active');
+        function openMenu() { document.getElementById('mobileMenu').classList.add('open'); }
+
+        function closeMenu() { document.getElementById('mobileMenu').classList.remove('open'); }
+
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                const href = this.getAttribute('href');
+                if (href === '#') return;
+                e.preventDefault();
+                const target = document.querySelector(href);
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
                 }
             });
-        }
-
-        window.addEventListener('scroll', reveal);
-        window.addEventListener('load', reveal);
-
-        // Back to Top Button
-        const backToTop = document.getElementById('backToTop');
-        
-        window.addEventListener('scroll', () => {
-            if (window.pageYOffset > 300) {
-                backToTop.classList.add('active');
-            } else {
-                backToTop.classList.remove('active');
-            }
         });
 
-        // Form Submission
-        const contactForm = document.getElementById('contactForm');
-        
-        contactForm.addEventListener('submit', function(e) {
-            e.preventDefault();
-            
-            // Get form values
-            const name = document.getElementById('name').value;
-            const email = document.getElementById('email').value;
-            const subject = document.getElementById('subject').value;
-            const message = document.getElementById('message').value;
-            
-            // Here you would normally send the data to a server
-            console.log({ name, email, subject, message });
-            
-            // Show success message
-            alert('Terima kasih! Pesan Anda telah berhasil dikirim. Kami akan segera menghubungi Anda.');
-            
-            // Reset form
-            contactForm.reset();
+        // ====================================================
+        // INIT
+        // ====================================================
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            setInterval(() => {
+                const cached = getCachedData();
+                if (!cached) loadData();
+            }, 300000);
         });
 
-        // Initialize animations on load
-        window.addEventListener('DOMContentLoaded', () => {
-            // Animate hero elements sequentially
-            const heroElements = document.querySelectorAll('.hero .reveal');
-            heroElements.forEach((el, index) => {
-                setTimeout(() => {
-                    el.style.opacity = 1;
-                    el.style.transform = 'translateY(0)';
-                }, index * 300);
-            });
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeMenu();
         });
     </script>
 </body>
 </html>
+```
